@@ -1,1 +1,204 @@
 @import "tailwindcss";
+
+/* ---- 1) KEEP the Tailwind line(s) your project already has at the very top ----
+   Tailwind v4:  @import "tailwindcss";
+   Tailwind v3:  @tailwind base; @tailwind components; @tailwind utilities;
+-------------------------------------------------------------------------------- */
+
+/* ---- 2) Fly2Code theme (day / night) ---- */
+:root {
+  background: #040a1c;
+}
+
+body {
+  margin: 0;
+  background: #040a1c;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.fly-root {
+  --dark: 0;
+  --fg: #052a4d;
+  --fg-muted: rgba(5, 42, 77, 0.72);
+  --line: rgba(5, 42, 77, 0.22);
+  --glass: rgba(255, 255, 255, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --grid: rgba(5, 60, 110, 0.07);
+  --g1: #0a5cff;
+  --g2: #06b6d4;
+  --warm: #ff5a2b;
+
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  color: var(--fg);
+}
+
+.fly-root[data-theme="night"] {
+  --dark: 1;
+  --fg: #eaf6ff;
+  --fg-muted: rgba(200, 225, 250, 0.74);
+  --line: rgba(140, 200, 255, 0.28);
+  --glass: rgba(8, 24, 52, 0.55);
+  --glass-border: rgba(110, 200, 255, 0.28);
+  --grid: rgba(90, 190, 255, 0.09);
+  --g1: #5eead4;
+  --g2: #60a5fa;
+}
+
+.fg-muted {
+  color: var(--fg-muted);
+}
+
+/* ---- sky layers (cross-faded, because gradients can't transition) ---- */
+.sky {
+  position: absolute;
+  inset: 0;
+}
+.sky--day {
+  background: linear-gradient(180deg, #7dd3f0 0%, #a6e5ec 55%, #cdf3ea 100%);
+}
+.sky--night {
+  background:
+    radial-gradient(120% 80% at 75% 45%, #17579a 0%, rgba(23, 87, 154, 0) 60%),
+    linear-gradient(180deg, #030817 0%, #071a3a 60%, #0a2a4d 100%);
+  opacity: var(--dark);
+  transition: opacity 0.7s ease;
+}
+
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 50% 45%, #000 20%, transparent 75%);
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  opacity: var(--dark);
+  transition: opacity 0.7s ease;
+}
+.star {
+  position: absolute;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 6px 1px rgba(160, 220, 255, 0.8);
+}
+
+/* ---- glass card, pill, gradient text ---- */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 40px -12px rgba(2, 20, 50, 0.35);
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--g1), var(--g2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pulse-dot {
+  position: relative;
+  height: 8px;
+  width: 8px;
+  border-radius: 9999px;
+  background: var(--warm);
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--warm);
+}
+
+/* ---- boarding-pass route line ---- */
+.route {
+  position: relative;
+  flex: 1;
+  height: 24px;
+}
+.route::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 2px dashed var(--line);
+}
+.route__plane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 24px;
+  width: 24px;
+  color: var(--warm);
+}
+
+.progress {
+  height: 6px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--line);
+}
+.progress__bar {
+  height: 100%;
+  width: 72%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--g1), var(--g2), var(--warm));
+  background-size: 200% 100%;
+}
+
+/* ---- motion (only when the visitor hasn't asked for reduced motion) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .star {
+    animation: f2c-twinkle 3.5s ease-in-out infinite;
+  }
+  .pulse-dot::after {
+    animation: f2c-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  .route__plane {
+    animation: f2c-route 5s ease-in-out infinite;
+  }
+  .progress__bar {
+    animation: f2c-shimmer 4s linear infinite;
+  }
+  .rise {
+    animation: f2c-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes f2c-twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+@keyframes f2c-ping {
+  75%, 100% { transform: scale(2.6); opacity: 0; }
+}
+@keyframes f2c-route {
+  0% { left: 0; }
+  100% { left: calc(100% - 24px); }
+}
+@keyframes f2c-shimmer {
+  to { background-position: -200% 0; }
+}
+@keyframes f2c-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
